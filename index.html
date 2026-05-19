@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prodtro Space — Sell Your Products on Prodtro</title>
+  <meta name="description" content="A trusted platform for manufacturers and entrepreneurs across India to list and sell their products on Prodtro. Apply, get verified, and reach Indian buyers." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231f3d2e'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23b95e1e'/%3E%3C/svg%3E" />
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <style>
+    /* ============ Page-specific ============ */
+    .hero {
+      padding: clamp(60px, 10vw, 130px) 0 clamp(60px, 10vw, 110px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 60px;
+      align-items: end;
+    }
+
+    .hero h1 {
+      font-family: var(--display);
+      font-size: clamp(46px, 8.5vw, 124px);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+      line-height: 0.92;
+      margin-top: 20px;
+      max-width: 11ch;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--amber);
+      font-variation-settings: 'opsz' 144, 'SOFT' 100;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .hero-meta-line {
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .hero-side {
+      padding-bottom: 8px;
+    }
+
+    .hero-side p {
+      font-size: 17px;
+      color: var(--ink-soft);
+      line-height: 1.55;
+      margin-bottom: 28px;
+      max-width: 380px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      margin-top: 80px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .stat {
+      padding: 28px 24px;
+      border-right: 1px solid var(--line);
+    }
+
+    .stat:last-child { border-right: none; }
+
+    .stat-num {
+      font-family: var(--display);
+      font-size: clamp(36px, 5vw, 56px);
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-num em {
+      font-style: italic;
+      color: var(--amber);
+    }
+
+    .stat-label {
+      margin-top: 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--ink-mute);
+    }
+
+    /* ===== Value Section ===== */
+    .value {
+      padding: 110px 0;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 60px;
+      margin-bottom: 70px;
+      align-items: end;
+    }
+
+    .section-head h2 {
+      font-family: var(--display);
+      font-size: clamp(34px, 5vw, 60px);
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      line-height: 1;
+    }
+
+    .section-head h2 em {
+      font-style: italic;
+      color: var(--amber);
+    }
+
+    .section-head p {
+      color: var(--ink-soft);
+      max-width: 480px;
+      font-size: 16px;
+    }
+
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .value-card {
+      padding: 38px 30px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      position: relative;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .value-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 30px 60px -30px rgba(31, 61, 46, 0.2);
+    }
+
+    .value-card .num {
+      font-family: var(--display);
+      font-style: italic;
+      font-size: 16px;
+      color: var(--amber);
+      margin-bottom: 28px;
+      display: block;
+    }
+
+    .value-card h3 {
+      font-family: var(--display);
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      margin-bottom: 14px;
+      line-height: 1.15;
+    }
+
+    .value-card p {
+      color: var(--ink-soft);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .value-card .icon {
+      position: absolute;
+      top: 30px;
+      right: 30px;
+      width: 32px;
+      height: 32px;
+      opacity: 0.5;
+    }
+
+    /* ===== Process Section ===== */
+    .process {
+      padding: 110px 0;
+      background: var(--bg-elev);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .process-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      margin-top: 50px;
+    }
+
+    .step {
+      padding: 36px 0;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .step:nth-child(odd) {
+      padding-right: 40px;
+      border-right: 1px solid var(--line);
+    }
+
+    .step:nth-child(even) {
+      padding-left: 40px;
+    }
+
+    .step:last-child:nth-child(odd) {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .step:nth-last-child(-n+2) {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .step-num {
+      font-family: var(--display);
+      font-style: italic;
+      font-size: 48px;
+      color: var(--amber);
+      line-height: 1;
+    }
+
+    .step h4 {
+      font-family: var(--display);
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      margin-bottom: 8px;
+    }
+
+    .step p {
+      color: var(--ink-soft);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* ===== Who Section ===== */
+    .who {
+      padding: 110px 0;
+    }
+
+    .who-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      margin-top: 50px;
+    }
+
+    .who-card {
+      padding: 50px 40px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      position: relative;
+    }
+
+    .who-card-tag {
+      display: inline-block;
+      padding: 5px 12px;
+      background: var(--forest);
+      color: var(--cream);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      margin-bottom: 22px;
+    }
+
+    .who-card.amber .who-card-tag {
+      background: var(--amber);
+    }
+
+    .who-card h3 {
+      font-family: var(--display);
+      font-size: 32px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      margin-bottom: 16px;
+    }
+
+    .who-card > p {
+      color: var(--ink-soft);
+      margin-bottom: 22px;
+      font-size: 15px;
+    }
+
+    .who-list {
+      list-style: none;
+    }
+
+    .who-list li {
+      padding: 12px 0;
+      border-top: 1px solid var(--line-soft);
+      font-size: 14px;
+      display: flex;
+      gap: 12px;
+      align-items: baseline;
+    }
+
+    .who-list li::before {
+      content: '→';
+      color: var(--amber);
+      font-family: var(--display);
+      font-style: italic;
+    }
+
+    /* ===== CTA Banner ===== */
+    .cta-banner {
+      padding: 110px 0;
+      background: var(--forest);
+      color: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(185, 94, 30, 0.25), transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-banner-inner {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 60px;
+      align-items: end;
+      position: relative;
+    }
+
+    .cta-banner h2 {
+      font-family: var(--display);
+      font-size: clamp(36px, 6vw, 72px);
+      font-weight: 400;
+      line-height: 0.98;
+      letter-spacing: -0.025em;
+    }
+
+    .cta-banner h2 em {
+      font-style: italic;
+      color: var(--amber-soft);
+    }
+
+    .cta-banner .eyebrow {
+      color: var(--amber-soft);
+      margin-bottom: 18px;
+    }
+
+    .cta-banner p {
+      color: rgba(252, 249, 240, 0.75);
+      margin-bottom: 28px;
+      font-size: 16px;
+    }
+
+    .cta-banner .btn-primary {
+      background: var(--amber);
+      color: var(--cream);
+    }
+
+    .cta-banner .btn-primary:hover {
+      background: var(--amber-soft);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .section-head, .who-grid, .cta-banner-inner {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .process-list { grid-template-columns: 1fr; }
+      .step:nth-child(odd), .step:nth-child(even) {
+        padding-left: 0;
+        padding-right: 0;
+        border-right: none;
+      }
+      .value-grid { grid-template-columns: 1fr; gap: 18px; }
+      .hero-stats { grid-template-columns: 1fr; }
+      .stat { border-right: none; border-bottom: 1px solid var(--line); }
+      .stat:last-child { border-bottom: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ============ Navigation ============ -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark"><span class="brand-dot"></span>Prodtro</span><em>Space</em>
+      </a>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/register.html">Register</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li data-auth="guest"><a href="/login.html" class="nav-cta">Sign In</a></li>
+        <li data-auth="protected" style="display:none"><a href="/dashboard.html" class="nav-cta">Dashboard</a></li>
+      </ul>
+      <button class="nav-mobile-toggle" aria-label="Menu">☰</button>
+    </div>
+  </nav>
+
+  <!-- ============ Hero ============ -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-meta reveal reveal-1">
+        <span class="eyebrow">A Prodtro Platform</span>
+        <span class="hero-meta-line"></span>
+        <span class="eyebrow">Est. 2026 · Salem, India</span>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <h1 class="reveal reveal-2">
+            Sell on the<br />
+            shelf India<br />
+            <em>actually trusts.</em>
+          </h1>
+        </div>
+        <div class="hero-side reveal reveal-3">
+          <p>
+            Prodtro Space is the partner channel for verified Indian manufacturers
+            and entrepreneurs to list, distribute, and grow on Prodtro &mdash; the
+            product discovery platform built for honest brands.
+          </p>
+          <div class="hero-actions">
+            <a href="/register.html" class="btn btn-primary btn-arrow">Apply to sell</a>
+            <a href="#how-it-works" class="btn btn-secondary">See how it works</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-stats reveal reveal-4">
+        <div class="stat">
+          <div class="stat-num"><em>100%</em> Indian</div>
+          <div class="stat-label">Made-in-India catalog only</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">Verified <em>onboarding</em></div>
+          <div class="stat-label">No fakes, no resellers</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num"><em>One</em> partner</div>
+          <div class="stat-label">From listing to logistics</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Value ============ -->
+  <section class="value">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Why Prodtro Space</span>
+          <h2>Built for makers, <em>not middlemen.</em></h2>
+        </div>
+        <p>
+          We work directly with manufacturers and founders who make the product
+          themselves. No layered distribution. No private-label confusion. Your
+          brand, your margin, your customer relationship.
+        </p>
+      </div>
+
+      <div class="value-grid">
+        <div class="value-card">
+          <span class="num">— 01</span>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20"/></svg>
+          <h3>Reach buyers actively looking for Indian brands</h3>
+          <p>Prodtro is browsed by customers who want to support Indian makers. Less noise, higher intent, better conversion.</p>
+        </div>
+        <div class="value-card">
+          <span class="num">— 02</span>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+          <h3>Verified seller status that customers can see</h3>
+          <p>Every seller is reviewed before going live. Your verified badge tells buyers this is the real manufacturer &mdash; not a marketplace reseller.</p>
+        </div>
+        <div class="value-card">
+          <span class="num">— 03</span>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M8 6V4M16 6V4"/></svg>
+          <h3>One contact, end-to-end support</h3>
+          <p>From your first call to listing, photography guidance, pricing strategy, and order fulfilment &mdash; one team handles it all.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Process ============ -->
+  <section class="process" id="how-it-works">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">The Process</span>
+          <h2>Four steps. <em>No surprises.</em></h2>
+        </div>
+        <p>
+          We keep the path to going live short and predictable so you can focus
+          on what you actually do &mdash; make your product.
+        </p>
+      </div>
+
+      <div class="process-list">
+        <div class="step">
+          <span class="step-num">01</span>
+          <div>
+            <h4>Register your business</h4>
+            <p>Tell us about your brand, your category, and what you make. Takes about 7 minutes.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">02</span>
+          <div>
+            <h4>Verification call</h4>
+            <p>Our team reaches out within 3 business days to verify manufacturing, documents, and product quality.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">03</span>
+          <div>
+            <h4>Listing &amp; onboarding</h4>
+            <p>We help you with product photography guidance, pricing recommendations, and listing structure.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">04</span>
+          <div>
+            <h4>Go live &amp; grow</h4>
+            <p>Your products go live on prodtro.in. You ship, we settle, and we help you scale.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Who ============ -->
+  <section class="who">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Who We Work With</span>
+          <h2>Manufacturers <em>&amp;</em> founders.</h2>
+        </div>
+        <p>
+          If you make it, source it ethically, or have built a brand around a
+          product you stand behind &mdash; Prodtro Space is built for you.
+        </p>
+      </div>
+
+      <div class="who-grid">
+        <div class="who-card">
+          <span class="who-card-tag">For manufacturers</span>
+          <h3>You make the product. We help you reach the customer.</h3>
+          <p>Direct factory-to-shelf access without giving up your margin to multiple distributors.</p>
+          <ul class="who-list">
+            <li>FSSAI / BIS / GST compliant units</li>
+            <li>Food, personal care, home, wellness, agri products</li>
+            <li>Minimum batch capacity to fulfil online orders</li>
+            <li>Brand or white-label, both welcome</li>
+          </ul>
+        </div>
+        <div class="who-card amber">
+          <span class="who-card-tag">For founders</span>
+          <h3>You built a brand. We help it find its people.</h3>
+          <p>D2C founders with verified products, ethical sourcing, and a story worth telling.</p>
+          <ul class="who-list">
+            <li>Registered businesses (Proprietorship / LLP / Pvt Ltd)</li>
+            <li>Own a registered trademark or pending application</li>
+            <li>Ready inventory for online dispatch</li>
+            <li>India-shippable categories</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA Banner ============ -->
+  <section class="cta-banner">
+    <div class="container">
+      <div class="cta-banner-inner">
+        <div>
+          <span class="eyebrow">Ready to begin?</span>
+          <h2>Apply once.<br /><em>Grow with</em> Prodtro.</h2>
+        </div>
+        <div>
+          <p>Registration is free. We only earn when you sell. Applications are reviewed in 3 business days.</p>
+          <a href="/register.html" class="btn btn-primary btn-arrow">Start your application</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Footer ============ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/" class="brand">
+            <span class="brand-mark"><span class="brand-dot"></span>Prodtro</span><em>Space</em>
+          </a>
+          <p>The partner channel for verified Indian manufacturers and entrepreneurs to sell on Prodtro.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/register.html">Register</a></li>
+            <li><a href="/login.html">Sign In</a></li>
+            <li><a href="https://prodtro.in" target="_blank" rel="noopener">Prodtro.in ↗</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="/contact.html">Contact</a></li>
+            <li><a href="/about.html#story">Our story</a></li>
+            <li><a href="/about.html#policies">Policies</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="mailto:hello@prodtro.in">hello@prodtro.in</a></li>
+            <li><a href="#">Salem, Tamil Nadu</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Prodtro · Made in Salem, India</span>
+        <span>v1.0</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

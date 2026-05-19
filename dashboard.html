@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard · Prodtro Space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231f3d2e'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23b95e1e'/%3E%3C/svg%3E" />
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <style>
+    .dash-wrap { padding: 60px 0 100px; }
+    .dash-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 50px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--line);
+    }
+    .dash-head h1 {
+      font-family: var(--display);
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      line-height: 1;
+      margin: 14px 0 8px;
+    }
+    .dash-head h1 em {
+      font-style: italic;
+      color: var(--amber);
+    }
+    .dash-head p {
+      color: var(--ink-soft);
+      font-size: 15px;
+    }
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 40px;
+    }
+    .dash-main { display: flex; flex-direction: column; gap: 24px; }
+    .dash-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 32px;
+      border-radius: 4px;
+    }
+    .dash-card h3 {
+      font-family: var(--display);
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      margin-bottom: 16px;
+    }
+    .dash-card p {
+      color: var(--ink-soft);
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .dash-card .eyebrow { margin-bottom: 14px; }
+
+    .status-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin-top: 22px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .status-row > div {
+      padding: 18px 16px;
+      border-right: 1px solid var(--line);
+      text-align: center;
+    }
+    .status-row > div:last-child { border-right: none; }
+    .status-row .step-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+      margin-bottom: 6px;
+    }
+    .status-row .step-name {
+      font-family: var(--display);
+      font-size: 16px;
+      font-weight: 500;
+    }
+    .status-row .active {
+      background: var(--forest);
+      color: var(--cream);
+    }
+    .status-row .active .step-label { color: var(--amber-soft); }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .info-item {
+      padding: 14px 16px;
+      background: var(--cream);
+      border: 1px solid var(--line-soft);
+      border-radius: 2px;
+    }
+    .info-item .info-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+      margin-bottom: 4px;
+    }
+    .info-item .info-value {
+      font-size: 15px;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .dash-side .dash-card + .dash-card { margin-top: 24px; }
+
+    .quick-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line-soft);
+      font-size: 14px;
+      color: var(--ink-soft);
+      transition: color 0.2s;
+    }
+    .quick-link:hover { color: var(--amber); }
+    .quick-link:last-child { border-bottom: none; }
+    .quick-link::after { content: '→'; color: var(--amber); }
+
+    @media (max-width: 900px) {
+      .dash-grid { grid-template-columns: 1fr; }
+      .status-row { grid-template-columns: 1fr 1fr; }
+      .status-row > div { border-bottom: 1px solid var(--line); }
+      .info-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body data-require-auth="true">
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark"><span class="brand-dot"></span>Prodtro</span><em>Space</em>
+      </a>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/register.html">Register</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li data-auth="protected"><a href="/dashboard.html" class="nav-cta">Dashboard</a></li>
+      </ul>
+      <button class="nav-mobile-toggle" aria-label="Menu">☰</button>
+    </div>
+  </nav>
+
+  <section class="dash-wrap">
+    <div class="container">
+
+      <div class="dash-head">
+        <div>
+          <span class="eyebrow">Seller Dashboard</span>
+          <h1>Welcome, <em data-auth="username">seller</em></h1>
+          <p>Track your application, manage your account, and reach out to our team.</p>
+        </div>
+        <button class="btn btn-secondary" data-auth-action="logout">Sign out</button>
+      </div>
+
+      <div class="dash-grid">
+        <div class="dash-main">
+
+          <div class="dash-card">
+            <span class="eyebrow">Application status</span>
+            <h3>Your application is under review</h3>
+            <p>Our team will reach out within 3 business days to schedule a verification call. You'll receive an email at the address linked to this account.</p>
+
+            <div class="status-row">
+              <div class="active">
+                <div class="step-label">Step 01</div>
+                <div class="step-name">Submitted</div>
+              </div>
+              <div>
+                <div class="step-label">Step 02</div>
+                <div class="step-name">Verification</div>
+              </div>
+              <div>
+                <div class="step-label">Step 03</div>
+                <div class="step-name">Onboarding</div>
+              </div>
+              <div>
+                <div class="step-label">Step 04</div>
+                <div class="step-name">Live</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-card">
+            <span class="eyebrow">Account details</span>
+            <h3>Your sign-in info</h3>
+
+            <div class="info-grid">
+              <div class="info-item">
+                <div class="info-label">Email</div>
+                <div class="info-value" data-auth="username">—</div>
+              </div>
+              <div class="info-item">
+                <div class="info-label">Status</div>
+                <div class="info-value">Verified · Active</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-card">
+            <span class="eyebrow">Next steps</span>
+            <h3>What to expect</h3>
+            <p>
+              Once our team reviews your registration, we'll call you on the phone
+              number you provided to verify your business and discuss your product
+              catalog. Keep these documents ready:
+            </p>
+            <ul style="list-style:none; padding:0;">
+              <li style="padding:10px 0; border-top:1px solid var(--line-soft); font-size:14px;">→ GST certificate</li>
+              <li style="padding:10px 0; border-top:1px solid var(--line-soft); font-size:14px;">→ FSSAI / BIS license (if applicable)</li>
+              <li style="padding:10px 0; border-top:1px solid var(--line-soft); font-size:14px;">→ Trademark certificate (if registered)</li>
+              <li style="padding:10px 0; border-top:1px solid var(--line-soft); font-size:14px;">→ Product photos &amp; samples</li>
+              <li style="padding:10px 0; border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft); font-size:14px;">→ Bank account details for settlements</li>
+            </ul>
+          </div>
+
+        </div>
+
+        <aside class="dash-side">
+          <div class="dash-card">
+            <span class="eyebrow">Need help?</span>
+            <h3 style="margin-bottom: 8px;">Talk to our team</h3>
+            <p style="margin-bottom: 22px;">Questions about your application or how Prodtro works?</p>
+            <a href="/contact.html" class="btn btn-primary btn-arrow" style="width:100%; justify-content:center;">Contact us</a>
+          </div>
+
+          <div class="dash-card">
+            <span class="eyebrow">Quick links</span>
+            <div style="margin-top: 12px;">
+              <a href="/register.html" class="quick-link">Update application</a>
+              <a href="/about.html#policies" class="quick-link">Seller policies</a>
+              <a href="https://prodtro.in" target="_blank" rel="noopener" class="quick-link">Visit Prodtro.in</a>
+              <a href="/contact.html" class="quick-link">Support</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <script src="main.js"></script>
+</body>
+</html>

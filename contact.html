@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact · Prodtro Space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231f3d2e'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23b95e1e'/%3E%3C/svg%3E" />
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <style>
+    .contact-wrap { padding: 60px 0 100px; }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .contact-info h1 {
+      font-family: var(--display);
+      font-size: clamp(40px, 6vw, 72px);
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      line-height: 0.96;
+      margin: 18px 0 22px;
+    }
+    .contact-info h1 em {
+      font-style: italic;
+      color: var(--amber);
+    }
+    .contact-info > p {
+      color: var(--ink-soft);
+      font-size: 17px;
+      line-height: 1.6;
+      margin-bottom: 40px;
+    }
+    .contact-channels { margin-top: 40px; }
+    .channel {
+      padding: 22px 0;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 20px;
+      align-items: baseline;
+    }
+    .channel:last-child { border-bottom: 1px solid var(--line); }
+    .channel-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+    }
+    .channel-value {
+      font-family: var(--display);
+      font-size: 22px;
+      letter-spacing: -0.01em;
+    }
+    .channel-value a:hover { color: var(--amber); }
+    .channel-sub {
+      font-size: 13px;
+      color: var(--ink-mute);
+      margin-top: 4px;
+      font-family: var(--body);
+    }
+
+    @media (max-width: 900px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark"><span class="brand-dot"></span>Prodtro</span><em>Space</em>
+      </a>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/register.html">Register</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li data-auth="guest"><a href="/login.html" class="nav-cta">Sign In</a></li>
+        <li data-auth="protected" style="display:none"><a href="/dashboard.html" class="nav-cta">Dashboard</a></li>
+      </ul>
+      <button class="nav-mobile-toggle" aria-label="Menu">☰</button>
+    </div>
+  </nav>
+
+  <section class="contact-wrap">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <span class="eyebrow">Get in touch</span>
+          <h1>Let's <em>talk.</em></h1>
+          <p>
+            Questions before applying? Already a partner with a query? Drop us a
+            message and the right person on our team will get back to you.
+          </p>
+
+          <div class="contact-channels">
+            <div class="channel">
+              <span class="channel-label">Email</span>
+              <div>
+                <div class="channel-value"><a href="mailto:hello@prodtro.in">hello@prodtro.in</a></div>
+                <div class="channel-sub">We reply within 1 business day</div>
+              </div>
+            </div>
+            <div class="channel">
+              <span class="channel-label">Phone</span>
+              <div>
+                <div class="channel-value">+91 (Salem)</div>
+                <div class="channel-sub">Available on request after registration</div>
+              </div>
+            </div>
+            <div class="channel">
+              <span class="channel-label">Location</span>
+              <div>
+                <div class="channel-value">Suramangalam, Salem</div>
+                <div class="channel-sub">Tamil Nadu, India</div>
+              </div>
+            </div>
+            <div class="channel">
+              <span class="channel-label">Apply</span>
+              <div>
+                <div class="channel-value"><a href="/register.html">Become a seller →</a></div>
+                <div class="channel-sub">3-day review, free to apply</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="form-card">
+          <form
+            name="contact"
+            method="POST"
+            data-netlify="true"
+            data-netlify-honeypot="bot-field"
+            action="/success.html?type=contact"
+          >
+            <input type="hidden" name="form-name" value="contact" />
+            <p style="display:none">
+              <label>Don't fill this out: <input name="bot-field" /></label>
+            </p>
+
+            <h2 class="form-section-title">Send a message</h2>
+            <p class="form-section-desc">We read every message ourselves.</p>
+
+            <div class="form-row-2">
+              <div>
+                <label for="cName">Name <span class="req">*</span></label>
+                <input type="text" id="cName" name="name" class="form-control" required />
+              </div>
+              <div>
+                <label for="cEmail">Email <span class="req">*</span></label>
+                <input type="email" id="cEmail" name="email" class="form-control" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div>
+                <label for="cPhone">Phone</label>
+                <input type="tel" id="cPhone" name="phone" class="form-control" placeholder="+91" />
+              </div>
+              <div>
+                <label for="cCompany">Company / Brand</label>
+                <input type="text" id="cCompany" name="company" class="form-control" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label for="cSubject">What's this about? <span class="req">*</span></label>
+              <select id="cSubject" name="subject" class="form-control" required>
+                <option value="">Choose one</option>
+                <option>Becoming a seller</option>
+                <option>Existing application status</option>
+                <option>Partnership / Bulk inquiry</option>
+                <option>Press / Media</option>
+                <option>General question</option>
+                <option>Something else</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <label for="cMessage">Your message <span class="req">*</span></label>
+              <textarea id="cMessage" name="message" class="form-control" required placeholder="Tell us how we can help..." style="min-height: 160px;"></textarea>
+            </div>
+
+            <label class="checkbox-row">
+              <input type="checkbox" name="consent" required />
+              <span>I'm okay with the Prodtro team contacting me at the details above.</span>
+            </label>
+
+            <button type="submit" class="btn btn-primary btn-arrow" style="width:100%; justify-content:center; padding: 16px;">
+              Send message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Footer ============ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/" class="brand">
+            <span class="brand-mark"><span class="brand-dot"></span>Prodtro</span><em>Space</em>
+          </a>
+          <p>The partner channel for verified Indian manufacturers and entrepreneurs to sell on Prodtro.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/register.html">Register</a></li>
+            <li><a href="/login.html">Sign In</a></li>
+            <li><a href="https://prodtro.in" target="_blank" rel="noopener">Prodtro.in ↗</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="/contact.html">Contact</a></li>
+            <li><a href="/about.html#story">Our story</a></li>
+            <li><a href="/about.html#policies">Policies</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="mailto:hello@prodtro.in">hello@prodtro.in</a></li>
+            <li><a href="#">Salem, Tamil Nadu</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Prodtro · Made in Salem, India</span>
+        <span>v1.0</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
